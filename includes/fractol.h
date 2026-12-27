@@ -49,6 +49,7 @@ typedef struct s_type
 	double	offset_y;   // Y offset in complex plane (was: yi)
 	double	cr;         // Real part of constant (for Julia set)
 	double	ci;         // Imaginary part of constant (for Julia set)
+	int		custom;     // 1 if cr and ci come from the arguments
 }				t_type;
 
 typedef struct s_mlx
@@ -100,6 +101,7 @@ int		key(int key, t_fractol *fractol);
 void	zoom_in(int x, int y, t_fractol *f);
 void	zoom_out(int x, int y, t_fractol *f);
 int		mouse(int mouse, int x, int y, t_fractol *fractol);
+int		redraw(t_fractol *f);
 int		close_window(t_fractol *fractol);
 void	clean_exit(t_fractol *f, int exit_code);
 

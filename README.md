@@ -1,19 +1,3 @@
-e3r9p5% valgrind --leak-check=full --showleak-kinds=all ./fractol 3
-valgrind: Unknown option: --showleak-kinds=all
-valgrind: Use --help for more information or consult the user manual.
-e3r9p5% valgrind --leak-check=full --showleak-kinds=all ./fractol 2
-valgrind: Unknown option: --showleak-kinds=all
-valgrind: Use --help for more information or consult the user manual.
-e3r9p5% valgrind --leak-check=full --show-leak-kinds=all ./fractol 2
-==82449== Memcheck, a memory error detector
-==82449== Copyright (C) 2002-2017, and GNU GPL'd, by Julian Seward et al.
-==82449== Using Valgrind-3.18.1 and LibVEX; rerun with -h for copyright info
-==82449== Command: ./fractol 2
-==82449== 
-
-
-
-
 # Computer Graphics Fractals - Fract-ol 🌀
 ![frattale](https://github.com/user-attachments/assets/7517bd1e-7847-4c83-a1d3-085f87b9a986)
 
@@ -27,11 +11,31 @@ Fract-ol is a project from the 42 school that aims to explore and visualize frac
 - Optimize code for better performance.
 
 ## Requirements
-- UNIX/macOS system
-- MiniLibX installed
+- Linux with X11 (on Ubuntu or Debian: `sudo apt install libx11-dev libxext-dev libbsd-dev`)
 - C compiler (GCC or Clang)
 
-(aggiungere comandi su come utilizzare e comandi)
+MiniLibX is already included in `mlx_linux/`.
+
+## Usage
+
+```sh
+make
+./fractol 2                    # Mandelbrot
+./fractol 1 100 -0.8 0.156     # Julia, 100 iterations, your own constant
+```
+
+| Argument | Meaning |
+|:--|:--|
+| 1 | Fractal: `1` Julia, `2` Mandelbrot, `3` Rabbit, `4` Monster |
+| 2 (optional) | Iterations, from 20 to 1000 |
+| 3 and 4 (optional, Julia and Rabbit) | Real and imaginary part of the constant |
+
+| Key | Action |
+|:--|:--|
+| Mouse wheel | Zoom in and out on the pointer |
+| WASD or arrows | Move |
+| Space | Change colours |
+| ESC | Quit |
 
 ## Index
 1) [What are Fractals?](#what-are-fractals)

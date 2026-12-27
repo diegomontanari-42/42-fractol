@@ -66,7 +66,7 @@ int	julia(t_fractol *fractol)
 	zr = fractol->fractal.pixel_x / fractol->fractal.scale + fractol->fractal.offset_x;
 	cr = -0.8;
 	ci = 0.156;
-	if (fractol->fractal.ci != 0)
+	if (fractol->fractal.custom)
 	{
 		cr = fractol->fractal.cr;
 		ci = fractol->fractal.ci;
@@ -305,7 +305,7 @@ int	rabbit(t_fractol *fractol)
 	zr = fractol->fractal.pixel_x / fractol->fractal.scale + fractol->fractal.offset_x;
 	cr = -0.0123;
 	ci = 0.745;
-	if (fractol->fractal.ci != 0)
+	if (fractol->fractal.custom)
 	{
 		cr = fractol->fractal.cr;
 		ci = fractol->fractal.ci;
