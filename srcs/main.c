@@ -33,12 +33,18 @@ void	ft_fractol_init(t_fractol *fractol, char **av)
 	fractol->fractal.iteration = 50;
 	if (av[2])
 		fractol->fractal.iteration = ft_atoi(av[2]);
+	if (fractol->fractal.iteration < 20)
+		fractol->fractal.iteration = 20;
+	if (fractol->fractal.iteration > 1000)
+		fractol->fractal.iteration = 1000;
 	fractol->fractal.cr = 0;
 	fractol->fractal.ci = 0;
+	fractol->fractal.custom = 0;
 	if (av[3] && av[4])
 	{
 		fractol->fractal.cr = ft_atof(av[3]);
 		fractol->fractal.ci = ft_atof(av[4]);
+		fractol->fractal.custom = 1;
 	}
 	fractol->fractal.scale = 300.00;
 	fractol->color.r = 0x42;
@@ -65,6 +71,7 @@ void	menu(void)
 	printf("Commands :\n");
 	printf("    ESC..................Quit\n");
 	printf("    Space................Change Color\n");
+	printf("    WASD or arrows.......Move\n");
 	printf("    Scroll up............Zoom in\n");
 	printf("    Scroll down..........Zoom out\n\n");
 }
@@ -272,6 +279,7 @@ int	main(int argc, char **argv)
 
 	mlx_key_hook(f.mlx.win, key, &f);
 	mlx_mouse_hook(f.mlx.win, mouse, &f);
+	mlx_expose_hook(f.mlx.win, redraw, &f);
 	mlx_hook(f.mlx.win, 17, 0, close_window, &f);
 
 	mlx_loop(f.mlx.mlx);

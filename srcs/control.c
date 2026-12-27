@@ -90,11 +90,11 @@ int	key(int key, t_fractol *fractol)
 	else if (key == SPACE_KEY)
 		random_colors(fractol);
 	else if (key == W_KEY || key == UP_ARROW)
-		fractol->fractal.offset_y += 10 / fractol->fractal.scale;  // Move up
+		fractol->fractal.offset_y -= 10 / fractol->fractal.scale;  // Move up
 	else if (key == A_KEY || key == LEFT_ARROW)
 		fractol->fractal.offset_x -= 10 / fractol->fractal.scale;  // Move left
 	else if (key == S_KEY || key == DOWN_ARROW)
-		fractol->fractal.offset_y -= 10 / fractol->fractal.scale;  // Move down
+		fractol->fractal.offset_y += 10 / fractol->fractal.scale;  // Move down
 	else if (key == D_KEY || key == RIGHT_ARROW)
 		fractol->fractal.offset_x += 10 / fractol->fractal.scale;  // Move right
 	
@@ -173,9 +173,9 @@ int	mouse(int mouse, int x, int y, t_fractol *fractol)
 	if (current_time - fractol->last_zoom_time < throttle_ms)
 		return (0);
 	
-	if (mouse == DOWN_SCROLL)
-		zoom_in(x, y, fractol);
 	if (mouse == UP_SCROLL)
+		zoom_in(x, y, fractol);
+	if (mouse == DOWN_SCROLL)
 		zoom_out(x, y, fractol);
 	
 	fractol->last_zoom_time = current_time;
@@ -219,6 +219,14 @@ void	clean_exit(t_fractol *f, int exit_code)
 /**
  * @brief Handle window close event (X button)
  */
+/* Puts the image back when the window was covered or minimized */
+int	redraw(t_fractol *f)
+{
+	mlx_put_image_to_window(f->mlx.mlx, f->mlx.win, f->mlx.img, 0, 0);
+	ft_string(f);
+	return (0);
+}
+
 int	close_window(t_fractol *fractol)
 {
 	clean_exit(fractol, 0);
